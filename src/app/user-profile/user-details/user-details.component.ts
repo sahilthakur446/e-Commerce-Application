@@ -5,6 +5,8 @@ import { updateUser } from 'src/app/models/user/update-user.model';
 import { AuthService } from 'src/app/services/auth-service/auth.service';
 import { StorageService } from 'src/app/services/storage-service/storage.service';
 import { UserProfileManagementService } from 'src/app/services/user-profile-management-service/user-profile-management.service';
+import { UserCartService } from 'src/app/services/user-cart-service/user-cart.service';
+import { extractApiErrorMessage } from 'src/app/utils/api-error';
 
 @Component({
   selector: 'app-user-details',
@@ -31,7 +33,7 @@ export class UserDetailsComponent implements OnInit {
   responseClass: string = '';
   responseSuccessClass: string = 'text-3xl font-bold text-green-700';
   responseFailureClass: string = 'text-3xl font-bold text-red-700';
-  constructor(private userProfileManagement: UserProfileManagementService,private storageService:StorageService, private authService: AuthService, private router:Router) {
+  constructor(private userProfileManagement: UserProfileManagementService,private storageService:StorageService, private authService: AuthService, private router:Router, private userCartService: UserCartService) {
   }
   ngOnInit(): void {
     this.getUserInfo();
@@ -87,8 +89,7 @@ export class UserDetailsComponent implements OnInit {
       },
       error:(response:any) =>{
         console.log(response);
-        
-        this.responseMessage = response.error.message
+        this.responseMessage = extractApiErrorMessage(response, "Failed to update profile");
         this.getUserInfo()
         this.displayResponseModal('failure')
       }
@@ -96,9 +97,6 @@ export class UserDetailsComponent implements OnInit {
     })
   }
   changePassword() {
-    console.log('old: ', this.oldPassword);
-    console.log('new: ', this.newPassword);
-
     let x: changePassword = {
       oldPassword: this.oldPassword!,
       newPassword: this.newPassword!
@@ -110,7 +108,7 @@ export class UserDetailsComponent implements OnInit {
           this.displayResponseModal('success')
         },
         error:(response:any) =>{
-          this.responseMessage = response.error.message
+          this.responseMessage = extractApiErrorMessage(response, "Failed to change password");
           this.displayResponseModal('failure')
         }
       })
@@ -120,11 +118,13 @@ export class UserDetailsComponent implements OnInit {
     this.userProfileManagement.deleteAccount(this.userId)
     .subscribe({
       next: (response:any) => {
+        this.authService.removeJwtToken();
+        this.userCartService.getUserCartCount();
         this.responseMessage = response.message
         this.displayDeleteResponseModal('success')
       },
       error:(response:any) =>{
-        response.error.message? this.responseMessage = response.error.message: this.responseMessage = "Failed Due to Internal Server Issue"
+        this.responseMessage = extractApiErrorMessage(response, "Failed Due to Internal Server Issue");
         this.displayDeleteResponseModal('failure')
       }
     })

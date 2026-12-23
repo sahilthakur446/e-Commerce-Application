@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthService } from 'src/app/services/auth-service/auth.service';
+import { extractApiErrorMessage } from 'src/app/utils/api-error';
 
 
 @Component({
@@ -45,14 +46,14 @@ togglePasswordVisibility()
 
 onSubmit(){
   this.isLoading = true;
-  const formData = new FormData();
-  formData.append('FirstName',this.firstName)
-  formData.append('LastName',this.lastName)
-  formData.append('Gender',this.gender)
-  formData.append('Email',this.email)
-  formData.append('Password',this.password)
-  formData.append('ConfirmPassword',this.confirmpassword)
-  this.authService.registerUser(formData).subscribe({
+  this.authService.registerUser({
+    firstName: this.firstName,
+    lastName: this.lastName,
+    gender: this.gender,
+    email: this.email,
+    password: this.password,
+    confirmPassword: this.confirmpassword
+  }).subscribe({
     next: (response: any) => {
       this.responseMessage = response.message
       this.authService.setNewRegisteredEmailAndPassword(this.email,this.password);
@@ -61,7 +62,7 @@ onSubmit(){
       this.displayResponseModal('success');
       },
       error: (response) => {
-        response.error.message?this.responseMessage = response.error.message:this.responseMessage = "Signup Failed Due to Internal Server Issue"
+        this.responseMessage = extractApiErrorMessage(response, "Signup Failed Due to Internal Server Issue");
         this.isLoading = false;
         this.displayResponseModal('failure');
         }

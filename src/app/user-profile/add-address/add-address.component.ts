@@ -5,6 +5,7 @@ import { AddProduct } from 'src/app/models/product/product.model';
 import { AuthService } from 'src/app/services/auth-service/auth.service';
 import { StorageService } from 'src/app/services/storage-service/storage.service';
 import { UserProfileManagementService } from 'src/app/services/user-profile-management-service/user-profile-management.service';
+import { extractApiErrorMessage } from 'src/app/utils/api-error';
 
 @Component({
   selector: 'app-add-address',
@@ -14,13 +15,13 @@ import { UserProfileManagementService } from 'src/app/services/user-profile-mana
 export class AddAddressComponent {
   userId!: string
   fullName: string | undefined;
-  mobileNumber: number | undefined
+  mobileNumber: string | undefined
   houseNumber: string | undefined
   area: string | undefined
   landmark: string | undefined
   city: string | undefined
   state: string | undefined
-  pinCode: number | undefined
+  pinCode: string | undefined
   isDefault?: boolean
   isLoading: boolean = false
   isResponseModalVisible: boolean = false;
@@ -34,13 +35,13 @@ export class AddAddressComponent {
   addAddress() {
     let address: AddAddress = {
       fullName: this.fullName!,
-      mobileNumber: this.mobileNumber!,
-      houseNumber: this.houseNumber!,
-      area: this.area!,
-      landmark: this.landmark!,
+      mobileNumber: String(this.mobileNumber ?? '').trim(),
+      houseNumber: this.houseNumber,
+      area: this.area,
+      landmark: this.landmark,
       city: this.city!,
       state: this.state!,
-      pincode: this.pinCode!,
+      pincode: String(this.pinCode ?? '').trim(),
       isDefault: this.isDefault
     }
 
@@ -50,7 +51,7 @@ export class AddAddressComponent {
         this.displayResponseModal('success')
       },
       error: (error: any) => {
-        this.responseMessage = error.error.message
+        this.responseMessage = extractApiErrorMessage(error, 'Failed to add address');
         this.displayResponseModal('failure')
       }
     })

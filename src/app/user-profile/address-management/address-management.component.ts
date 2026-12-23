@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { UserAddress } from 'src/app/models/address/getUserAddress.model';
 import { AuthService } from 'src/app/services/auth-service/auth.service';
 import { UserProfileManagementService } from 'src/app/services/user-profile-management-service/user-profile-management.service';
+import { extractApiErrorMessage } from 'src/app/utils/api-error';
 
 @Component({
   selector: 'app-address-management',
@@ -49,7 +50,7 @@ export class AddressManagementComponent implements OnInit {
         this.displayResponseModal('success')
       },
       error: (error: any) => {
-        this.responseMessage = error.error.message
+        this.responseMessage = extractApiErrorMessage(error, 'Failed to delete address');
         this.displayResponseModal('failure')
       }
     })
@@ -63,8 +64,7 @@ export class AddressManagementComponent implements OnInit {
       },
       error: (error: any) => {
         console.log(error);
-        
-        this.responseMessage = error.error.message
+        this.responseMessage = extractApiErrorMessage(error, 'Failed to set default address');
         this.displayResponseModal('failure')
       }
     })

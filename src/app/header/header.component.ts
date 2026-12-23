@@ -3,7 +3,7 @@ import { AuthService } from '../services/auth-service/auth.service';
 import { NavigationEnd, Router } from '@angular/router';
 import { Location } from '@angular/common';
 import { UserService } from '../services/user-profile-service/user.service';
-import { Observable, delay, filter } from 'rxjs';
+import { Observable, filter } from 'rxjs';
 import { UserCartService } from '../services/user-cart-service/user-cart.service';
 import { StorageService } from '../services/storage-service/storage.service';
 
@@ -29,14 +29,10 @@ constructor(private authService:AuthService,private userService:UserService,
   ).subscribe((event:any) => {
     this.showLoginLogout = event.url !== '/login';
   });
- this.userService.getUserRole().pipe(delay(2000)).subscribe({
+ this.userService.getUserRole().subscribe({
   next:(response)=> {
-    console.log(response);
-    
-    if (response === 'Admin') {
-      this.isUserAdmin = true;
-    }
-  } 
+    this.isUserAdmin = response === 'Admin';
+  }
  })
  this.cartCount$ = this.userCartService.getCartCount();
 }

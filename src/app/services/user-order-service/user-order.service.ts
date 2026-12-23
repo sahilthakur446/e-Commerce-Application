@@ -21,12 +21,12 @@ export class UserOrderService {
   }
 
   getUserOrdersListWithPaymentStatus(){
-    let apiUrl = `${this.baseApiUrl}UserOrder/GetUserOrderListWihtPaymentStatusAsync`
+    let apiUrl = `${this.baseApiUrl}UserOrder/GetUserOrderListWithPaymentStatus`
     return this.http.get<OrderDetailsWithPaymentStatus[]>(apiUrl)
   }
 
   changeOrderStatus(orderId:number,orderStatus:string){
-    let apiUrl = `${this.baseApiUrl}UserOrder/ChangeOrderStatus/${orderId}?orderStatus=${orderStatus}`
-    return this.http.post(apiUrl,null)
+    let apiUrl = `${this.baseApiUrl}UserOrder/ChangeOrderStatus/${orderId}?orderStatus=${encodeURIComponent(orderStatus)}`
+    return this.http.put(apiUrl,null)
   }
 }

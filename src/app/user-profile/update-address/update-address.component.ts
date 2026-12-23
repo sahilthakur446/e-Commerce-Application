@@ -4,6 +4,7 @@ import { UserAddress } from 'src/app/models/address/getUserAddress.model';
 import { UpdateAddress } from 'src/app/models/address/update_address.model';
 import { AuthService } from 'src/app/services/auth-service/auth.service';
 import { UserProfileManagementService } from 'src/app/services/user-profile-management-service/user-profile-management.service';
+import { extractApiErrorMessage } from 'src/app/utils/api-error';
 
 @Component({
   selector: 'app-update-address',
@@ -13,13 +14,13 @@ import { UserProfileManagementService } from 'src/app/services/user-profile-mana
 export class UpdateAddressComponent implements OnInit{
   fetchedAddress!:UserAddress
   fullName?:string;
-  mobileNumber?:number
+  mobileNumber?:string
   houseNumber?:string
   area?:string
   landmark?:string
   city?:string
   state?:string
-  pinCode?:number
+  pinCode?:string
   isDefault?:boolean
   isLoading:boolean = false
   isResponseModalVisible: boolean = false;
@@ -54,13 +55,13 @@ export class UpdateAddressComponent implements OnInit{
   updateAddress(){
     let address:UpdateAddress ={
       fullName:this.fullName,
-      mobileNumber:this.mobileNumber,
+      mobileNumber: this.mobileNumber !== undefined ? String(this.mobileNumber).trim() : undefined,
       houseNumber:this.houseNumber, 
       area: this.area,
       landmark: this.landmark,
       city:this.city,
       state: this.state,
-      pincode: this.pinCode,
+      pincode: this.pinCode !== undefined ? String(this.pinCode).trim() : undefined,
       isDefault:this.isDefault
     }
     
@@ -68,7 +69,7 @@ export class UpdateAddressComponent implements OnInit{
       next:(response:any) => {this.responseMessage = response.message
       this.displayResponseModal('success')},
       error:(error:any) => {
-        this.responseMessage = error.error.message
+        this.responseMessage = extractApiErrorMessage(error, 'Failed to update address');
         this.displayResponseModal('failure')
       }
     })

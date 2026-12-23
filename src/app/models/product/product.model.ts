@@ -10,10 +10,13 @@ export interface ProductInfo {
     categoryName:string;
     brandId: number;
     brandName:string;
+    isNew?: boolean;
+    timesBought?: number;
   }
 
   export interface ProductsForPagination{
     productList:ProductInfo[]
+    totalCount?: number;
     totalPages:number
   }
   

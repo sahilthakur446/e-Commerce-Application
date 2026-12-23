@@ -4,6 +4,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { UpdateProduct } from 'src/app/models/product/product.model';
 import { ProductManagementService } from 'src/app/services/product-management-service/product-management.service';
 import { environment } from 'src/environments/environment';
+import { extractApiErrorMessage } from 'src/app/utils/api-error';
 
 @Component({
   selector: 'app-update-product',
@@ -56,7 +57,7 @@ export class UpdateProductComponent {
         this.productDescription = response.productDescription;
         this.stockQuantity = response.stockQuantity;
         this.price = response.price;
-        this.imagePath = `https://localhost:7248/${response.imagePath}`;
+        this.imagePath = `${environment.apiUrl}${response.imagePath}`;
         this.category = response.categoryId
       },
       error:(error) => (console.log(error)),
@@ -131,7 +132,7 @@ export class UpdateProductComponent {
   }
 
   handleProductCreationError(error: any) {
-    this.responseMessage = error.error.message || "Failed to create Product Due to Internal Server Issue";
+    this.responseMessage = extractApiErrorMessage(error, "Failed to update Product Due to Internal Server Issue");
     this.responseClass = this.responseFailureClass;
     this.submitButtonText = 'Submit';
     this.isLoading = false;

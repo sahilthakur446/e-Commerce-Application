@@ -31,9 +31,8 @@ export class UserCartComponent implements OnInit {
   paymentId: any;
   selectedAddress!: UserAddress;
   paymentSuccess: boolean = false;
+  paymentError: string = '';
   environmentVariable:string = environment.apiUrl
-  private readonly SHIPPING_COST: number = 49;
-  private readonly PLATFORM_FEE: number = 20;
   constructor(
     private userCartService: UserCartService,
     private userProfileService: UserProfileManagementService,
@@ -43,9 +42,7 @@ export class UserCartComponent implements OnInit {
     private router: Router
   ) {
     this.userId = this.storageService.getItem('userId') ?? ''
-    console.log(this.userId);
     this.userEmail = this.storageService.getItem('userEmail') ?? ''
-    console.log(this.userEmail);
   }
   ngOnInit(): void {
     this.getUserCartList();
@@ -86,7 +83,7 @@ export class UserCartComponent implements OnInit {
         response.forEach((item: any) => {
           this.totalMRP += item.price * item.quantity;
         });
-        this.totalAmount = this.totalMRP + this.SHIPPING_COST + this.PLATFORM_FEE;
+        this.totalAmount = this.totalMRP;
       },
       error: (error) => console.error(error)
     });
@@ -98,7 +95,7 @@ export class UserCartComponent implements OnInit {
         this.userCartList = response;
         this.isLoading = false;
       },
-      error: (error) => this.isLoading = false
+      error: () => this.isLoading = false
     });
   }
   getAddresses(): void {
@@ -112,55 +109,56 @@ export class UserCartComponent implements OnInit {
     this.userProfileService.getUserAddressesExcludingDefault(this.userId).subscribe({
       next: (response: UserAddress[]) => {
         this.otherAddresses = response;
-        console.log(response);
       },
       error: (error) => console.error(error)
     });
   }
   choosenAddress(address: UserAddress) {
     this.selectedAddress = address
-    console.log(this.selectedAddress);
-  }
-
-  removeCart(){
-    this.userCartService.removeCart(this.userId).subscribe({
-      next:() =>{
-        this.userCartService.getCartCount()
-        this.router.navigate(['/userdashboard/orders'])
-      }
-    })
   }
 
   saveOrderDetails() {
     let userOrderDetails: AddUserOrder = {
-      userId: Number(this.userId),
-      userCartItems: this.userCartList,
       paymentId: this.paymentId,
-      totalAmount: this.totalAmount,
       userAddressId: this.selectedAddress.userAddressId
     }
     this.userOrderService.addUserOrder(this.userId, userOrderDetails).subscribe({
-      next: (response) => this.removeCart(),
-      error: (error) => console.log(error)
-    })
-  }
-  initPayment() {
-    let totalCost = this.totalAmount * 100
-    let url = `${environment.apiUrl}api/Payment/initialize?amount=${totalCost}`
-    this.httpClient.get<string>(url).subscribe({
-      next: (orderId) => {
-        console.log(orderId)
-        this.payWithRazor(orderId, totalCost)
+      next: () => {
+        this.paymentSuccess = false;
+        this.userCartService.getUserCartCount();
+        this.router.navigate(['/userdashboard/orders']);
+      },
+      error: (error) => {
+        this.paymentSuccess = false;
+        this.paymentError = error?.error?.detail || error?.error?.message || 'Failed to place order.';
+        console.error(error);
       }
     })
   }
-  payWithRazor(orderId: string, totalCost: number) {
+  initPayment() {
+    this.paymentError = '';
+    if (!this.selectedAddress) {
+      this.paymentError = 'Please select a delivery address before placing your order.';
+      return;
+    }
+    let url = `${environment.apiUrl}api/Payment/initialize`
+    this.httpClient.post<{ orderId: string; amount: number; currency: string; keyId: string }>(url, {}).subscribe({
+      next: (initResponse) => {
+        this.payWithRazor(initResponse.orderId, Math.round(initResponse.amount * 100), initResponse.currency, initResponse.keyId);
+      },
+      error: (error) => {
+        this.paymentError = error?.error?.detail || error?.error?.message || 'Failed to initialize payment.';
+        console.error(error);
+      }
+    })
+  }
+  payWithRazor(orderId: string, amountInPaise: number, currency: string, keyId: string) {
     let options = {
-      "key": "rzp_test_SH4KOjIGMWaY7K",
-      "amount": totalCost,
-      "currency": "INR",
+      "key": keyId,
+      "amount": amountInPaise,
+      "currency": currency,
       "name": "Elliye",
-      "description": "Test Transaction",
+      "description": "Order Payment",
       "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTw8ya9YncOZfbiDJIlq8UDM5cEzz8TBd9eSMZm2UlyJQ&s",
       "order_id": orderId,
       handler: async (response: any) => {
@@ -170,12 +168,18 @@ export class UserCartComponent implements OnInit {
           razorpayOrderId: response.razorpay_order_id,
           razorpaySignature: response.razorpay_signature,
         };
-        console.log("data = ", data)
-        this.httpClient.get(`${environment.apiUrl}api/Payment/confirm?paymentId=${this.paymentId}`).subscribe({
-          next: (response: any) => {
-            if (response.paymentstatus === 'captured') {
-              this.saveOrderDetails()
+        this.httpClient.post<{ paymentStatus: string }>(`${environment.apiUrl}api/Payment/confirm`, data).subscribe({
+          next: (confirmResponse) => {
+            if (confirmResponse.paymentStatus?.toLowerCase() === 'captured') {
+              this.paymentSuccess = true;
+              this.saveOrderDetails();
+            } else {
+              this.paymentError = `Payment status is ${confirmResponse.paymentStatus || 'unknown'}.`;
             }
+          },
+          error: (error) => {
+            this.paymentError = error?.error?.detail || error?.error?.message || 'Payment confirmation failed.';
+            console.error(error);
           }
         })
       },

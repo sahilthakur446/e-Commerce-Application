@@ -5,6 +5,23 @@ import { UserService } from '../user-profile-service/user.service';
 import { BehaviorSubject } from 'rxjs';
 import { StorageService } from '../storage-service/storage.service';
 import { environment } from 'src/environments/environment';
+
+export interface LoginRequest {
+  email: string;
+  password: string;
+}
+
+export interface RegisterRequest {
+  firstName: string;
+  lastName: string;
+  gender: string;
+  email: string;
+  password: string;
+  confirmPassword: string;
+}
+
+const ROLE_CLAIM = 'http://schemas.microsoft.com/ws/2008/06/identity/claims/role';
+
 @Injectable({
   providedIn: 'root'
 })
@@ -17,12 +34,12 @@ export class AuthService {
   private userRole: string = ''
   constructor(private http: HttpClient, private userService: UserService, private storageService: StorageService) { }
 
-  loginUser(loginFormData: FormData) {
-    return this.http.post(this.loginApiUrl, loginFormData);
+  loginUser(loginPayload: LoginRequest) {
+    return this.http.post(this.loginApiUrl, loginPayload);
   }
 
-  registerUser(registrationFormData: FormData) {
-    return this.http.post(this.registerApiUrl, registrationFormData);
+  registerUser(registrationPayload: RegisterRequest) {
+    return this.http.post(this.registerApiUrl, registrationPayload);
   }
 
   setNewRegisteredEmailAndPassword(email: string, password: string) {
@@ -43,7 +60,10 @@ export class AuthService {
   }
 
   removeJwtToken() {
+    this.userRole = '';
     this.storageService.clear();
+    this.userService.setUserRole('');
+    this.userService.setUserName('');
     this.userService.setIsLoggedIn(false);
   }
 
@@ -52,41 +72,69 @@ export class AuthService {
   }
 
   isUserAdmin(): boolean {
-    if (this.userRole == 'Admin') {
-      console.log('Admin'); 
-      return true;
+    if (!this.userRole && !this.isTokenExpired()) {
+      this.decodeJwtToken();
     }
-    else {
-      console.log('userRole', this.userRole);
-      console.log('Not Admin');
-      return false;
-    }
+    return this.userRole === 'Admin';
   }
 
   isTokenExpired(): boolean {
-    const token = this.retrieveJwtToken()
+    const token = this.retrieveJwtToken();
     if (!token) {
-      return false;
+      return true;
     }
-     return this.jwtHelperService.isTokenExpired(token)
+    try {
+      return this.jwtHelperService.isTokenExpired(token);
+    } catch {
+      return true;
+    }
   }
 
   isLoggedIn(): boolean {
-    const hasToken = this.retrieveJwtToken() !== null;
-    const userName = localStorage.getItem('userName');
-    this.userService.setUserName(userName!);
-    this.userService.setIsLoggedIn(hasToken);
-    return hasToken;
+    const validToken = !this.isTokenExpired();
+    if (!validToken) {
+      this.userRole = '';
+      this.userService.setUserRole('');
+      this.userService.setUserName('');
+      this.userService.setIsLoggedIn(false);
+      return false;
+    }
+
+    if (!this.userRole) {
+      this.decodeJwtToken();
+    } else {
+      const userName = localStorage.getItem('userName');
+      this.userService.setUserName(userName ?? '');
+    }
+    this.userService.setIsLoggedIn(true);
+    return true;
   }
 
   decodeJwtToken() {
-    const token = this.retrieveJwtToken()!;
-    const decodedToken = this.jwtHelperService.decodeToken(token);
-    this.userRole = decodedToken["http://schemas.microsoft.com/ws/2008/06/identity/claims/role"]
-    this.userService.setUserName(decodedToken.name);
-    this.storageService.setItem('userEmail', decodedToken.email)
-    localStorage.setItem('userId', decodedToken.userid);
-    localStorage.setItem('userName', decodedToken.name);
-    this.userService.setUserRole(decodedToken["http://schemas.microsoft.com/ws/2008/06/identity/claims/role"]);
+    const token = this.retrieveJwtToken();
+    if (!token) {
+      return;
+    }
+    try {
+      const decodedToken = this.jwtHelperService.decodeToken(token);
+      if (!decodedToken) {
+        return;
+      }
+      const role = decodedToken[ROLE_CLAIM] ?? decodedToken['role'] ?? '';
+      this.userRole = role;
+      this.userService.setUserName(decodedToken.name ?? '');
+      if (decodedToken.email) {
+        this.storageService.setItem('userEmail', decodedToken.email);
+      }
+      if (decodedToken.userid) {
+        localStorage.setItem('userId', String(decodedToken.userid));
+      }
+      if (decodedToken.name) {
+        localStorage.setItem('userName', decodedToken.name);
+      }
+      this.userService.setUserRole(role);
+    } catch {
+      this.removeJwtToken();
+    }
   }
 }

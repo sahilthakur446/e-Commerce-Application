@@ -33,7 +33,7 @@ const routes: Routes = [
   { path: "userdashboard/addresses/editaddress/:addressid", component:UpdateAddressComponent, canActivate:[tokenAuthGuard]},
   { path: "userdashboard/wishlist", component:UserWishlistComponent, canActivate:[tokenAuthGuard]},
   { path: "userdashboard/orders", component:UserOrdersComponent, canActivate:[tokenAuthGuard]},
-  { path: "checkout/cart", component:UserCartComponent},
+  { path: "checkout/cart", component:UserCartComponent, canActivate:[tokenAuthGuard]},
   { path: "register", component: RegisterComponent },
   { path: "UpdateProduct", component: UpdateProductComponent},
   { path: "products",component:ProductShowcaseComponent},

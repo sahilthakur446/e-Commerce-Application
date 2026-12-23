@@ -3,6 +3,7 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { router } from 'ngx-bootstrap-icons';
 import { ProductManagementService } from 'src/app/services/product-management-service/product-management.service';
+import { extractApiErrorMessage } from 'src/app/utils/api-error';
 
 @Component({
   selector: 'app-add-product',
@@ -107,7 +108,7 @@ export class AddProductComponent implements OnInit {
   }
 
   handleProductCreationError(error: any) {
-    this.responseMessage = error.error.message || "Failed to create Product Due to Internal Server Issue";
+    this.responseMessage = extractApiErrorMessage(error, "Failed to create Product Due to Internal Server Issue");
     if (this.selectedImage == null) {
       this.responseMessage = "Please Select Image"
     }

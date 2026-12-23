@@ -29,12 +29,15 @@ export class UserCartService {
   }
 
   getUserCartCount(){
-    let userId = this.storageService.getItem('userId') 
+    let userId = this.storageService.getItem('userId');
+    let token = this.storageService.getItem('jwtToken');
+    if (!userId || !token) {
+      this.setCartCount(0);
+      return;
+    }
     let url = `${this.BaseApiUrl}api/UserCart/GetUserCartCount/${userId}`
     this.http.get<number>(url).subscribe({
-      next:(count) => {this.setCartCount(count)
-        console.log(`count: ${count}, userID: ${userId}`);
-      },
+      next:(count) => {this.setCartCount(count)},
       error:() => this.setCartCount(0)
     })
   }

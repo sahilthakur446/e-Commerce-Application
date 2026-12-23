@@ -6,6 +6,7 @@ import { AuthService } from 'src/app/services/auth-service/auth.service';
 import { UserCartService } from 'src/app/services/user-cart-service/user-cart.service';
 import { UserService } from 'src/app/services/user-profile-service/user.service';
 import { WelcomeService } from 'src/app/services/welcome-service/welcome.service';
+import { extractApiErrorMessage } from 'src/app/utils/api-error';
 
 @Component({
   selector: 'app-login',
@@ -68,10 +69,10 @@ onSubmit(){
     return;
   }
   this.isLoading = true;
-  const formData = new FormData()
-  formData.append("Email",this.email)
-  formData.append("Password",this.password)
-  this.authService.loginUser(formData).subscribe({
+  this.authService.loginUser({
+    email: this.email,
+    password: this.password
+  }).subscribe({
     next: (response: any) => {console.log(response)
     this.authService.storeJwtToken(response.jwtToken)
     this.authService.decodeJwtToken()
@@ -83,7 +84,7 @@ onSubmit(){
     this.displayResponseModal('success')
     },
     error: (response) => {console.log(response)
-      response.error.message? this.responseMessage = response.error.message: this.responseMessage = "Login Failed Due to Internal Server Issue"
+      this.responseMessage = extractApiErrorMessage(response, "Login Failed Due to Internal Server Issue");
       this.displayResponseModal('failure')
       this.authService.isLoggedIn()
       },

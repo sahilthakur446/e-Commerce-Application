@@ -4,8 +4,9 @@
                 Orders Management
             </h1>
         </div>
+<div *ngIf="errorMessage" class="mt-20 mb-2 text-center text-red-600 font-semibold">{{errorMessage}}</div>
 <div class="w-full flex justify-center">
-        <table class="mt-20 w-11/12 text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400">
+        <table [ngClass]="{'mt-20': !errorMessage, 'mt-4': errorMessage}" class="w-11/12 text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400">
             <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
                 <tr>
                     <th scope="col" class="px-6 py-3 text-lg text-center">
@@ -47,9 +48,8 @@
                             {{item.paymentStatus}}
                         </td>
                         <td class="text-center">
-                            <select name="orderStatus" id="orderstatus" #orderStatus (change)="changeOrderStatus(item.userOrderId, orderStatus.value)" [(ngModel)]="item.status">
-                                <option [value]="'Pending'" [selected]="item.status === 'Pending'">Pending</option>
-                                <option [value]="'Shipped'" [selected]="item.status === 'Shipped'">Shipped</option>
+                            <select name="orderStatus-{{item.userOrderId}}" #orderStatus (change)="changeOrderStatus(item.userOrderId, orderStatus.value)" [ngModel]="item.status" [disabled]="getAllowedStatuses(item.status).length <= 1">
+                                <option *ngFor="let status of getAllowedStatuses(item.status)" [value]="status">{{status}}</option>
                             </select>
                         </td>
                     </tr>
