@@ -1,33 +1,46 @@
-<div class="relative md:h-screen md:w-screen pt-14 pb-6 px-2 md:px-14">
-    <div class="absolute hidden left-20 md:flex gap-2 top-20 font-medium text-lg text-slate-800">
-      <a routerLink="/Home"><i class="bi bi-house-fill"></i></a>
-      <p><</p>
-      <a routerLink="../">user dashboard</a>
-      <p><</p>
-      <a routerLink="/userdashboard/wishlist" routerLinkActive="active text-sky-700">wishlist</a>
+<div class="min-h-screen pt-20 pb-12 bg-white">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <nav class="flex items-center gap-2 text-sm sm:text-base font-medium text-slate-800 mb-6" aria-label="Breadcrumb">
+      <a routerLink="/Home" class="hover:text-sky-700"><i class="bi bi-house-fill"></i></a>
+      <span>/</span>
+      <a routerLink="../" class="hover:text-sky-700">User Dashboard</a>
+      <span>/</span>
+      <span class="text-sky-700">Wishlist</span>
+    </nav>
+
+    <h1 class="text-2xl sm:text-3xl text-center text-slate-800 font-semibold mb-8">My Wishlist</h1>
+
+    <div *ngIf="!isLoading && userWishlistItems.length === 0" class="py-16 text-center text-slate-600">
+      <p class="text-lg font-semibold">Your wishlist is empty.</p>
+      <a routerLink="/products" class="inline-block mt-4 px-5 py-2 bg-slate-800 hover:bg-slate-900 text-white rounded font-semibold">Browse Products</a>
     </div>
-    <p class="px-10 text-3xl text-center text-slate-800 font-semibold mt-10">My Wishlist</p>
-    <div class="mt-8 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 w-full justify-items-center">
-     <div *ngFor="let product of userWishlistItems" class="w-56 h-[426px]">
-      <div class="w-full h-72 relative">
-        <img src="{{environmentVariable}}{{product.imagePath}}" alt="product image" class="ml-auto mr-auto rounded-sm">
-        <button (click)="removeWishlistItem(product.userWishlistId)" class="absolute rounded-full w-6 h-6 text-gray-600  bg-white bg-opacity-50 hover:bg-opacity-90 right-2 top-2"><i class="bi bi-x text-black"></i></button>
-      </div>
-        <div class="w-full h-[90px] flex flex-col justify-center items-center   box-border border-x border-gray-300">
-          <h1 class="text-slate-600 text-center font-medium overflow-hidden text-ellipsis text-nowrap w-full">{{product.brandName | uppercase}} {{product.productName | uppercase}}</h1>
-          <h1 class="text-slate-900 font-bold">Rs.{{product.price}}</h1>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+      <div *ngFor="let product of userWishlistItems" class="w-full flex flex-col border border-gray-300 rounded-sm overflow-hidden bg-white">
+        <div class="w-full aspect-[3/4] relative bg-slate-50 flex items-center justify-center overflow-hidden">
+          <img [src]="product.imagePath | imageUrl" [alt]="product.productName" class="w-full h-full object-contain p-2">
+          <button type="button" (click)="removeWishlistItem(product.userWishlistId)" aria-label="Remove from wishlist" class="absolute rounded-full w-7 h-7 flex items-center justify-center bg-white bg-opacity-80 hover:bg-opacity-100 right-2 top-2 shadow-sm">
+            <i class="bi bi-x-lg text-xs text-slate-800"></i>
+          </button>
         </div>
-          <div class="w-full h-12 flex flex-col justify-center items-center box-border border border-gray-300">
-            <button (click)="addToCart(product.productId)" class="text-slate-700 font-bold w-full h-full" >MOVE TO CART</button>
-          </div>
+        <div class="p-3 flex flex-col items-center gap-1 flex-1 border-t border-gray-200">
+          <p class="text-slate-600 text-center text-xs sm:text-sm font-medium truncate w-full">{{product.brandName | uppercase}} {{product.productName | uppercase}}</p>
+          <p class="text-slate-900 font-bold text-sm sm:text-base">₹{{product.price}}</p>
+        </div>
+        <button type="button" (click)="addToCart(product.productId)" class="text-slate-700 hover:bg-slate-800 hover:text-white transition-colors font-bold text-xs sm:text-sm py-3 w-full border-t border-gray-300">
+          MOVE TO CART
+        </button>
+      </div>
+    </div>
   </div>
 </div>
+
 <app-response-modal
-[show]="isResponseModalVisible"
-[responseClass]="isSuccess ? 'text-lg md:text-3xl font-bold text-green-700' : 'text-lg md:text-3xl font-bold text-red-700'"
-[message]="responseMessage">    
+  [show]="isResponseModalVisible"
+  [responseClass]="isSuccess ? 'text-lg md:text-2xl font-bold text-green-700' : 'text-lg md:text-2xl font-bold text-red-700'"
+  [message]="responseMessage">
 </app-response-modal>
-</div>
-<div *ngIf="isLoading" class="w-full opacity-100 h-full top-0 left-0 fixed z-50 bg-white flex justify-center items-center gap-2">
-  <div  class="border-4 h-10 w-10 mr-3 ml-3 animate-spin border-l-red-600 border-y-white border-r-black rounded-full">
+
+<div *ngIf="isLoading" class="fixed inset-0 z-50 bg-white bg-opacity-90 flex justify-center items-center">
+  <div class="border-4 h-10 w-10 animate-spin border-l-red-600 border-y-white border-r-black rounded-full"></div>
 </div>

@@ -1,41 +1,42 @@
-<div class="pt-16 min-h-screen">
-    <div class="hidden md:flex gap-2 ml-20 mt-4 font-medium text-lg text-slate-800">
-        <a routerLink="../"><i class="bi bi-house-fill"></i></a>
-        <p><</p>
-        <a routerLink="/userdashboard" routerLinkActive="active text-sky-700">user dashboard</a>
-      </div>
-    <div class="flex flex-col gap-8 items-center md:flex-row md:gap-4 md:justify-evenly md:items-stretch md:py-10">
-        <a routerLink="wishlist" class="rounded w-2/4 md:w-1/5 flex gap-3 ring-2 ring-slate-100 bg-white group hover:bg-slate-100
-         cursor-pointer ease-in-out duration-150 px-2 py-1">
-            <div class="h-full w-1/5 flex flex-col justify-center"><i class="bi bi-heart-fill text-5xl text-red-600"></i></div>
-            <div class="h-full w-5/6 flex flex-col justify-center">
-                <h3 class="font-semibold text-xl text-slate-800">Your Wishlist</h3>
-                <p class="text-slate-700">Your wishlisted items</p>
-            </div>
-        </a>
-        <a routerLink="accountdetails" class="rounded w-2/4 md:w-1/5 flex gap-3 ring-2 ring-slate-100 bg-white group hover:bg-slate-100
-         cursor-pointer ease-in-out duration-150 px-2 py-1">
-            <div class="h-full w-1/5 flex flex-col justify-center"><i class="bi bi-key-fill text-5xl text-slate-500"></i></div>
-            <div class="h-full w-5/6 flex flex-col justify-center">
-                <h3 class="font-semibold text-xl text-slate-800">Login & Security</h3>
-                <p class="text-slate-700">Edit Profile Details and Change Password</p>
-            </div>
-        </a>
-        <a routerLink="addresses" class="rounded w-2/4 md:w-1/5 flex gap-3 ring-2 ring-slate-100 bg-white group hover:bg-slate-100
-         cursor-pointer ease-in-out duration-150 px-2 py-1">
-            <div class="h-full w-1/5 flex flex-col justify-center"><i class="bi bi-geo-alt-fill text-5xl text-green-600"></i></div>
-            <div class="h-full w-5/6 flex flex-col justify-center">
-                <h3 class="font-semibold text-xl text-slate-800">Your Addresses</h3>
-                <p class="text-slate-700">Edit addresses for orders</p>
-            </div>
-        </a>
-        <a routerLink="orders" class="rounded w-2/4 md:w-1/5 flex gap-3 ring-2 ring-slate-100 bg-white group hover:bg-slate-100
-         cursor-pointer ease-in-out duration-150 px-2 py-1">
-            <div class="h-full w-1/5 flex flex-col justify-center"><i class="bi bi-bag-check-fill text-5xl text-sky-600"></i></div>
-            <div class="h-full w-5/6 flex flex-col justify-center">
-                <h3 class="font-semibold text-xl text-slate-800">Your Orders</h3>
-                <p class="text-slate-700">Edit addresses for orders</p>
-            </div>
-        </a>
+<div class="min-h-screen pt-20 pb-12 bg-white">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <nav class="flex items-center gap-2 text-sm sm:text-base font-medium text-slate-800 mb-6" aria-label="Breadcrumb">
+      <a routerLink="/Home" class="hover:text-sky-700"><i class="bi bi-house-fill"></i></a>
+      <span>/</span>
+      <span class="text-sky-700">User Dashboard</span>
+    </nav>
+
+    <h1 class="text-2xl sm:text-3xl font-bold text-slate-800 mb-6">Your Account</h1>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+      <a routerLink="wishlist" class="rounded-md flex items-center gap-3.5 border border-slate-200 bg-white hover:bg-slate-50 hover:shadow-sm transition-all p-5">
+        <i class="bi bi-heart-fill text-3xl text-red-600 shrink-0"></i>
+        <div class="min-w-0">
+          <h2 class="font-semibold text-base text-slate-800 whitespace-nowrap">Your Wishlist</h2>
+          <p class="text-sm text-slate-600">View and manage your saved items</p>
+        </div>
+      </a>
+      <a routerLink="accountdetails" class="rounded-md flex items-center gap-3.5 border border-slate-200 bg-white hover:bg-slate-50 hover:shadow-sm transition-all p-5">
+        <i class="bi bi-key-fill text-3xl text-slate-500 shrink-0"></i>
+        <div class="min-w-0">
+          <h2 class="font-semibold text-base text-slate-800 whitespace-nowrap">Login & Security</h2>
+          <p class="text-sm text-slate-600">Edit profile details and change password</p>
+        </div>
+      </a>
+      <a routerLink="addresses" class="rounded-md flex items-center gap-3.5 border border-slate-200 bg-white hover:bg-slate-50 hover:shadow-sm transition-all p-5">
+        <i class="bi bi-geo-alt-fill text-3xl text-green-600 shrink-0"></i>
+        <div class="min-w-0">
+          <h2 class="font-semibold text-base text-slate-800 whitespace-nowrap">Your Addresses</h2>
+          <p class="text-sm text-slate-600">Edit delivery addresses for orders</p>
+        </div>
+      </a>
+      <a routerLink="orders" class="rounded-md flex items-center gap-3.5 border border-slate-200 bg-white hover:bg-slate-50 hover:shadow-sm transition-all p-5">
+        <i class="bi bi-bag-check-fill text-3xl text-sky-600 shrink-0"></i>
+        <div class="min-w-0">
+          <h2 class="font-semibold text-base text-slate-800 whitespace-nowrap">Your Orders</h2>
+          <p class="text-sm text-slate-600">Track and view your past orders</p>
+        </div>
+      </a>
     </div>
+  </div>
 </div>

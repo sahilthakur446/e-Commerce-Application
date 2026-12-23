@@ -57,8 +57,10 @@ export class UpdateProductComponent {
         this.productDescription = response.productDescription;
         this.stockQuantity = response.stockQuantity;
         this.price = response.price;
-        this.imagePath = `${environment.apiUrl}${response.imagePath}`;
-        this.category = response.categoryId
+        this.imagePath = response.imagePath;
+        this.category = response.categoryId;
+        const genderMap: Record<string, string> = { male: '0', female: '1', unisex: '2' };
+        this.targetGender = genderMap[String(response.targetGender ?? '').toLowerCase()] ?? '';
       },
       error:(error) => (console.log(error)),
       complete:() => (console.log("completed")

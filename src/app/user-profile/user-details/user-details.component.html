@@ -1,232 +1,132 @@
-<div class="pt-14 relative h-screen w-screen flex flex-col items-center gap-3">
-  <div class="absolute hidden left-20 md:flex gap-2 top-20 font-medium text-lg text-slate-800">
-    <a routerLink="/Home"><i class="bi bi-house-fill"></i></a>
-    <p><</p>
-    <a routerLink="../">user dashboard</a>
-    <p><</p>
-    <a routerLink="/userdashboard/accountdetails" routerLinkActive="active text-sky-700">account details</a>
-  </div>
-    <h1 class="text-3xl text-slate-800 font-semibold mt-10">
-      Login and Security
-    </h1>
-    <div class="w-4/5 md:w-2/5 rounded-lg border-2 border-slate-400">
-      <div class="flex w-full justify-between p-5">
-        <div class="flex flex-col justify-center gap-px">
-          <h1 class="text-slate-700 font-semibold text-base">Name</h1>
-          <h2 class="text-slate-700 text-base">{{fullName | titlecase}}</h2>
+<div class="min-h-screen pt-20 pb-12 bg-white">
+  <div class="max-w-2xl mx-auto px-4 sm:px-6 flex flex-col gap-5">
+    <nav class="flex items-center gap-2 text-sm sm:text-base font-medium text-slate-800" aria-label="Breadcrumb">
+      <a routerLink="/Home" class="hover:text-sky-700"><i class="bi bi-house-fill"></i></a>
+      <span>/</span>
+      <a routerLink="../" class="hover:text-sky-700">User Dashboard</a>
+      <span>/</span>
+      <span class="text-sky-700">Account Details</span>
+    </nav>
+
+    <h1 class="text-2xl sm:text-3xl text-slate-800 font-semibold text-center">Login and Security</h1>
+
+    <div class="w-full rounded-lg border-2 border-slate-300 bg-white overflow-hidden">
+      <div class="flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5">
+        <div class="min-w-0">
+          <p class="text-slate-500 font-semibold text-xs uppercase tracking-wide">Name</p>
+          <p class="text-slate-800 text-base font-medium break-words">{{fullName | titlecase}}</p>
         </div>
-        <div class="flex items-center">
-          <button
-            (click)="openModal('Name')"
-            class="py-px px-10 rounded-md text-slate-800 font-medium border border-slate-200 bg-white shadow-md hover:bg-slate-100"
-          >
-            Edit
-          </button>
-        </div>
+        <button type="button" (click)="openModal('Name')" class="py-1.5 px-6 rounded-md text-slate-800 text-sm font-medium border border-slate-200 bg-white shadow-sm hover:bg-slate-100">Edit</button>
       </div>
-      <hr />
-      <div class="flex w-full justify-between p-5">
-        <div class="flex flex-col justify-center gap-px">
-          <h1 class="text-slate-700 font-semibold text-base">Email</h1>
-          <h2 class="text-slate-700 text-base">{{email}}</h2>
+      <hr class="border-slate-200">
+      <div class="flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5">
+        <div class="min-w-0">
+          <p class="text-slate-500 font-semibold text-xs uppercase tracking-wide">Email</p>
+          <p class="text-slate-800 text-base font-medium break-all">{{email}}</p>
         </div>
-        <div class="flex items-center">
-          <button
-            (click)="openModal('Email')"
-            class="py-px px-10 rounded-md text-slate-800 font-medium border border-slate-200 bg-white shadow-md hover:bg-slate-100"
-          >
-            Edit
-          </button>
-        </div>
+        <button type="button" (click)="openModal('Email')" class="py-1.5 px-6 rounded-md text-slate-800 text-sm font-medium border border-slate-200 bg-white shadow-sm hover:bg-slate-100">Edit</button>
       </div>
-      <hr />
-      <div class="flex w-full justify-between p-5">
-        <div class="flex flex-col justify-center gap-px">
-          <h1 class="text-slate-700 font-semibold text-base">Gender</h1>
-          <h2 class="text-slate-700 text-base">{{gender | titlecase}}</h2>
+      <hr class="border-slate-200">
+      <div class="flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5">
+        <div>
+          <p class="text-slate-500 font-semibold text-xs uppercase tracking-wide">Gender</p>
+          <p class="text-slate-800 text-base font-medium">{{gender | titlecase}}</p>
         </div>
-        <div class="flex items-center">
-          <button
-            (click)="openModal('Gender')"
-            class="py-px px-10 rounded-md text-slate-800 font-medium border border-slate-200 bg-white shadow-md hover:bg-slate-100"
-          >
-            Edit
-          </button>
-        </div>
+        <button type="button" (click)="openModal('Gender')" class="py-1.5 px-6 rounded-md text-slate-800 text-sm font-medium border border-slate-200 bg-white shadow-sm hover:bg-slate-100">Edit</button>
       </div>
-      <hr />
-      <div class="flex w-full justify-between p-5">
-        <div class="flex flex-col justify-center gap-px">
-          <h1 class="text-slate-700 font-semibold text-base">Password</h1>
-          <h2 class="text-slate-700 font-medium text-base">******</h2>
+      <hr class="border-slate-200">
+      <div class="flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5">
+        <div>
+          <p class="text-slate-500 font-semibold text-xs uppercase tracking-wide">Password</p>
+          <p class="text-slate-800 font-medium text-base">******</p>
         </div>
-        <div class="flex items-center">
-          <button
-            (click)="openModal('Password')"
-            class="py-px px-10 rounded-md text-slate-800 font-medium border border-slate-200 bg-white shadow-md hover:bg-slate-100"
-          >
-            Edit
-          </button>
-        </div>
+        <button type="button" (click)="openModal('Password')" class="py-1.5 px-6 rounded-md text-slate-800 text-sm font-medium border border-slate-200 bg-white shadow-sm hover:bg-slate-100">Edit</button>
       </div>
     </div>
-    <div class="flex items-center">
-      <button
-        (click)="openDeleteModal()"
-        class="py-px px-10 rounded-md text-red-800 font-medium border border-slate-200 bg-white shadow-md ease-in-out duration-150 hover:bg-red-700 hover:text-white hover:border-red-700 "
-      >
+
+    <div class="flex justify-center">
+      <button type="button" (click)="openDeleteModal()" class="py-2 px-6 rounded-md text-red-700 font-medium border border-red-200 bg-white shadow-sm transition-colors hover:bg-red-700 hover:text-white hover:border-red-700">
         Delete Account
       </button>
-  </div>
-    <!--Edit Modal -->
-    <div
-      *ngIf="isModalOpen"
-      class="z-10 absolute top-0 left-0 w-screen h-screen flex justify-center items-center bg-black bg-opacity-20 opacity-100"
-    >
-      <form
-        (click)="$event.stopPropagation()"
-        class="z-50 w-3/4 md:w-1/4 flex shadow-lg transition-opacity ease-in-out duration-300"
-      >
-        <div
-          class="w-full h-5/6 flex flex-col gap-2 bg-slate-100 p-8 rounded-md shadow-2xl"
-        >
-          <h1 class="text-3xl mb-4 text-center text-slate-800 font-bold">
-            Edit {{ modalInputFieldName }}
-          </h1>
-  
-          <div *ngIf="type == 'Name'" class="flex flex-col">
-            <label class="text-slate-700 font-semibold mb-1" for="firstNameInput">
-                First {{ modalInputFieldName }}
-              </label>
-              <input
-                class="p-1 block w-full rounded border border-gray-600"
-                type="text"
-                name="firstNameInput"
-                id="firstNameInput"
-                [(ngModel)]="firstName"
-              />
-              <label class="text-slate-700 font-semibold mb-1" for="lastNameInput">
-                Last {{ modalInputFieldName }}
-              </label>
-              <input
-                class="p-1 block w-full rounded border border-gray-600"
-                type="text"
-                name="lastNameInput"
-                id="lastNameInput"
-                [(ngModel)]="lastName"
-              />
-          </div>
-
-          <div *ngIf="type == 'Email'" class="flex flex-col">
-              <label class="text-slate-700 font-semibold mb-1" for="email">
-                {{ modalInputFieldName }}
-              </label>
-              <input
-                class="p-1 block w-full rounded border border-gray-600"
-                type="text"
-                name="email"
-                id="email"
-                [(ngModel)]="email"
-              />
-          </div>
-  
-          <div *ngIf="type == 'Gender'" class="flex flex-col">
-            <label class="text-slate-700 font-semibold mb-1" for="genderSelect">
-              {{ modalInputFieldName }}
-            </label>
-            <select
-              class="p-1 block w-full rounded border border-gray-600"
-              name="genderSelect"
-              id="genderSelect"
-              [(ngModel)]="gender"
-            >
-              <option value="">Select Gender</option>
-              <option value="Male">Male</option>
-              <option value="Female">Female</option>
-            </select>
-          </div>
-  
-          <div *ngIf="type == 'Password'" class="flex flex-col">
-            <div class="flex gap-2 mb-1">
-            <label class="text-slate-700 font-semibold mb-1" for="oldPasswordInput">
-              Old {{ modalInputFieldName }}
-            </label>
-            <span class="text-red-600 font-semibold" *ngIf="(oldPswd.invalid && oldPswd.touched)">*Required</span>
-                </div>
-            <input
-              class="p-1 block w-full rounded border border-gray-600"
-              type="password"
-              name="oldPasswordInput"
-              id="oldPasswordInput"
-              #oldPswd="ngModel"
-              required
-              [(ngModel)]="oldPassword"
-            />
-            <div class="flex gap-2 mb-1">
-            <label class="text-slate-700 font-semibold mb-1" for="newPasswordInput">
-              New {{ modalInputFieldName }}
-            </label>
-            <span class="text-red-600 font-semibold" *ngIf="(newPswd.invalid && newPswd.touched)">*Required</span>
-                </div>
-            <input
-              class="p-1 block w-full rounded border border-gray-600"
-              type="password"
-              name="newPasswordInput"
-              id="newPasswordInput"
-              #newPswd="ngModel"
-              required
-              [(ngModel)]="newPassword"
-            />
-          </div>
-  
-          <div class="flex justify-between items-center gap-1">
-            <button
-            (click)="update(modalInputFieldName!)"
-              type="submit"
-              class="bg-slate-800 font-medium text-white px-2 py-1 mt-1 rounded text-base hover:shadow-2xl hover:bg-slate-900 w-32 h-10"
-            >
-              Save Changes
-            </button>
-            <div *ngIf="this.isLoading" class="border-4 h-5 w-5 mr-1 ml-1 animate-spin bg-transparent border-l-red-600 border-y-white border-r-black rounded-full">
-            </div>
-            <div *ngIf="this.isLoading" class="text-slate-700 text-xl ml-3 font-medium">{{loadingStatus}}</div>
-            <button
-            *ngIf="!this.isLoading"
-              (click)="closeModal()"
-              type="button"
-              class="bg-red-800 font-medium text-white px-2 py-1 mt-1 rounded text-base hover:shadow-2xl hover:bg-red-900 w-32 h-10"
-            >
-              No, cancel
-            </button>
-          </div>
-        </div>
-      </form>
     </div>
-    <!-- ResponeModal -->
-    <div class="absolute w-full z-50 bg-white p-4 rounded-lg flex justify-center ease-in-out duration-500"
-    [ngClass]="{'-top-full':!isResponseModalVisible ,'top-0':isResponseModalVisible}">
-    <h1 [ngClass]="responseClass">{{responseMessage}}</h1>
+  </div>
 </div>
-  </div>
-  <div (click)="closeDeleteModal()" class="bg-black bg-opacity-20  overflow-y-auto
- overflow-x-hidden flex fixed top-0 right-0 left-0 -z-50 justify-center
-  items-center w-full md:inset-0 h-[calc(100%-1rem)] max-h-full"
-  [ngClass]="{'opacity-100':showDeleteModal ,'z-10':showDeleteModal ,'opacity-0':!showDeleteModal,'-z-50':!showDeleteModal}">
-    <div (click)="$event.stopPropagation()" class="z-50 w-1/4 flex ease-in-out duration-300 shadow-lg"
-    [ngClass]="{'opacity-0':!showDeleteModal ,'opacity-100':showDeleteModal}">
-        <div class="w-full h-5/6 flex flex-col gap-2 bg-slate-100 p-8 rounded-md shadow-2xl">
-            <h1 class="text-3xl mb-4 text-center text-slate-800 font-bold">
-                Are you sure you want to delete your Account?
-            </h1>
-            <div class="flex items-center p-4 md:p-5 border-t border-gray-200 rounded-b dark:border-gray-600">
-                <button (click)="deleteAccount()" [disabled]="isLoading" type="button" class="text-white bg-red-600 hover:bg-red-800 focus:ring-4 focus:outline-none
-                 focus:ring-red-300 dark:focus:ring-red-800 font-medium rounded-lg text-sm inline-flex items-center px-5 py-2.5 text-center">Yes, I'm sure</button>
-                 <div *ngIf="this.isLoading" class="border-4 h-5 w-5 mr-3 ml-3 animate-spin bg-transparent border-l-red-600 border-y-white border-r-black rounded-full">
-                </div>
-                <div *ngIf="this.isLoading" class="text-slate-700 text-xl ml-3 font-medium">Deleting...</div>
-                <button *ngIf="!this.isLoading" (click)="closeDeleteModal()" type="button"class="py-2.5 px-5 ms-3 text-sm font-medium text-gray-900 focus:outline-none bg-white rounded-lg
-                 border border-gray-200 hover:bg-gray-100 hover:text-blue-700 focus:z-10 focus:ring-4 focus:ring-gray-100 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700">No, cancel</button>
-            </div>
-        </div>
+
+<!-- Edit Modal -->
+<div *ngIf="isModalOpen" (click)="closeModal()" class="fixed inset-0 z-40 flex items-center justify-center bg-black bg-opacity-30 p-4">
+  <form (click)="$event.stopPropagation()" class="w-full max-w-md bg-slate-100 p-6 sm:p-8 rounded-md shadow-2xl flex flex-col gap-3">
+    <h2 class="text-2xl mb-1 text-center text-slate-800 font-bold">Edit {{ modalInputFieldName }}</h2>
+
+    <div *ngIf="type == 'Name'" class="flex flex-col gap-2">
+      <div class="flex flex-col">
+        <label class="text-slate-700 font-semibold text-sm mb-1" for="firstNameInput">First Name</label>
+        <input class="p-2 block w-full rounded border border-gray-600 bg-white" type="text" name="firstNameInput" id="firstNameInput" [(ngModel)]="firstName">
+      </div>
+      <div class="flex flex-col">
+        <label class="text-slate-700 font-semibold text-sm mb-1" for="lastNameInput">Last Name</label>
+        <input class="p-2 block w-full rounded border border-gray-600 bg-white" type="text" name="lastNameInput" id="lastNameInput" [(ngModel)]="lastName">
+      </div>
     </div>
+
+    <div *ngIf="type == 'Email'" class="flex flex-col">
+      <label class="text-slate-700 font-semibold text-sm mb-1" for="email">Email</label>
+      <input class="p-2 block w-full rounded border border-gray-600 bg-white" type="email" name="email" id="email" [(ngModel)]="email">
+    </div>
+
+    <div *ngIf="type == 'Gender'" class="flex flex-col">
+      <label class="text-slate-700 font-semibold text-sm mb-1" for="genderSelect">Gender</label>
+      <select class="p-2 block w-full rounded border border-gray-600 bg-white" name="genderSelect" id="genderSelect" [(ngModel)]="gender">
+        <option value="">Select Gender</option>
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+      </select>
+    </div>
+
+    <div *ngIf="type == 'Password'" class="flex flex-col gap-2">
+      <div class="flex flex-col">
+        <div class="flex gap-2 mb-1">
+          <label class="text-slate-700 font-semibold text-sm" for="oldPasswordInput">Old Password</label>
+          <span class="text-red-600 text-xs font-semibold" *ngIf="oldPswd.invalid && oldPswd.touched">*Required</span>
+        </div>
+        <input class="p-2 block w-full rounded border border-gray-600 bg-white" type="password" name="oldPasswordInput" id="oldPasswordInput" #oldPswd="ngModel" required [(ngModel)]="oldPassword">
+      </div>
+      <div class="flex flex-col">
+        <div class="flex gap-2 mb-1">
+          <label class="text-slate-700 font-semibold text-sm" for="newPasswordInput">New Password</label>
+          <span class="text-red-600 text-xs font-semibold" *ngIf="newPswd.invalid && newPswd.touched">*Required</span>
+        </div>
+        <input class="p-2 block w-full rounded border border-gray-600 bg-white" type="password" name="newPasswordInput" id="newPasswordInput" #newPswd="ngModel" required [(ngModel)]="newPassword">
+      </div>
+    </div>
+
+    <div class="flex flex-wrap justify-end items-center gap-2 pt-3">
+      <div *ngIf="isLoading" class="flex items-center gap-2 mr-auto">
+        <div class="border-4 h-5 w-5 animate-spin bg-transparent border-l-red-600 border-y-white border-r-black rounded-full"></div>
+        <span class="text-slate-700 text-sm font-medium">{{loadingStatus}}</span>
+      </div>
+      <button *ngIf="!isLoading" (click)="closeModal()" type="button" class="bg-white border border-slate-300 font-medium text-slate-800 px-4 py-2 rounded text-sm hover:bg-slate-200">Cancel</button>
+      <button (click)="update(modalInputFieldName!)" [disabled]="isLoading" type="submit" class="bg-slate-800 font-medium text-white px-4 py-2 rounded text-sm hover:bg-slate-900">Save Changes</button>
+    </div>
+  </form>
+</div>
+
+<!-- Delete Modal -->
+<div *ngIf="showDeleteModal" (click)="closeDeleteModal()" class="fixed inset-0 z-40 flex items-center justify-center bg-black bg-opacity-30 p-4">
+  <div (click)="$event.stopPropagation()" class="w-full max-w-md bg-slate-100 p-6 sm:p-8 rounded-md shadow-2xl">
+    <h2 class="text-xl sm:text-2xl mb-5 text-center text-slate-800 font-bold">Are you sure you want to delete your account?</h2>
+    <div class="flex flex-wrap justify-center items-center gap-3 pt-4 border-t border-gray-200">
+      <button (click)="deleteAccount()" [disabled]="isLoading" type="button" class="text-white bg-red-600 hover:bg-red-800 font-medium rounded-lg text-sm px-5 py-2.5">Yes, I'm sure</button>
+      <div *ngIf="isLoading" class="flex items-center gap-2">
+        <div class="border-4 h-5 w-5 animate-spin bg-transparent border-l-red-600 border-y-white border-r-black rounded-full"></div>
+        <span class="text-slate-700 text-sm font-medium">Deleting...</span>
+      </div>
+      <button *ngIf="!isLoading" (click)="closeDeleteModal()" type="button" class="py-2.5 px-5 text-sm font-medium text-gray-900 bg-white rounded-lg border border-gray-200 hover:bg-gray-100">No, cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Response Banner -->
+<div class="fixed inset-x-0 z-50 bg-white p-4 shadow-md flex justify-center transition-all duration-500"
+  [ngClass]="{'-top-full': !isResponseModalVisible, 'top-0': isResponseModalVisible}">
+  <h1 [ngClass]="responseClass" class="text-xl sm:text-3xl text-center">{{responseMessage}}</h1>
 </div>

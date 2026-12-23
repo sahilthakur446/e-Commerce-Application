@@ -1,74 +1,116 @@
-<nav class="fixed z-10 bg-white w-full h-14 flex flex-row shadow-sm  md:justify-between md:items-center px-5">
-    <div class="flex w-full md:w-auto justify-center items-center">
-        <img src="assets/images/logo.svg" alt="" class="hidden md:block">
-        <a routerLink="Home" class="text-center md:text-left text-3xl md:text-2xl font-bold">Elliye</a>
+<header class="fixed top-0 left-0 right-0 z-30 bg-white shadow-sm">
+  <nav class="max-w-7xl mx-auto h-14 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3">
+    <div class="flex items-center gap-2 shrink-0">
+      <button
+        type="button"
+        (click)="toggleMobileMenu()"
+        aria-label="Toggle navigation menu"
+        class="md:hidden inline-flex items-center justify-center p-1.5 rounded text-slate-700 hover:bg-slate-100"
+      >
+        <i class="bi text-2xl leading-none" [ngClass]="isMobileMenuOpen ? 'bi-x-lg' : 'bi-list'"></i>
+      </button>
+      <a routerLink="/Home" class="flex items-center gap-2">
+        <img src="assets/images/logo.svg" alt="Elliye logo" class="hidden sm:block h-7 w-7">
+        <span class="text-2xl font-bold text-slate-900 tracking-tight">Elliye</span>
+      </a>
     </div>
-    <ul class="hidden md:flex gap-2 md:gap-20 md:justify-between items-center">
-        <button (click)="navigateToProduct('men')" class="font-semibold text-base md:text-xl text-slate-700 hover:text-slate-950">Men</button>
-        <button (click)="navigateToProduct('women')" class="font-semibold text-base md:text-xl text-slate-700 hover:text-slate-950">Women</button>
-        <button (click)="navigateToProduct('newarrival')" class="font-semibold text-base md:text-xl text-slate-700 hover:text-slate-950">New Arrival</button>
-        <a routerLink="products" class="font-semibold text-base md:text-xl text-slate-700 hover:text-slate-900">Products</a>
-        <div *ngIf="isUserAdmin" class="group font-semibold text-base md:text-xl text-slate-700 hover:text-slate-950 hover: cursor-pointer relative">
-            Admin<span><i class="ml-0.5 bi bi-caret-down-fill text-base"></i></span>
-            <div id="child" class="absolute bg-white w-52 p-1 top-7 left-0 rounded hidden flex-col shadow-md group-hover:flex group-hover:z-20">
-                <a routerLink="ProductManager" class="font-semibold text-base md:text-lg text-slate-800 hover:text-slate-950 hover:underline">Manage Products</a>
-                <a routerLink="BrandManager" class="font-semibold text-base md:text-lg text-slate-800 hover:text-slate-950 hover:underline">Manage Brands</a>
-                <a routerLink="CategoryManager" class="font-semibold text-base md:text-lg text-slate-800 hover:text-slate-950 hover:underline">Manage Categories</a>
-                <a routerLink="orderslist" class="font-semibold text-base md:text-lg text-slate-800 hover:text-slate-950 hover:underline">Manage Orders</a>
-                
-            </div>
+
+    <ul class="hidden md:flex items-center gap-5 lg:gap-10">
+      <li><button type="button" (click)="navigateToProduct('men')" class="font-semibold text-base lg:text-lg text-slate-700 hover:text-slate-950 transition-colors">Men</button></li>
+      <li><button type="button" (click)="navigateToProduct('women')" class="font-semibold text-base lg:text-lg text-slate-700 hover:text-slate-950 transition-colors">Women</button></li>
+      <li><button type="button" (click)="navigateToProduct('newarrival')" class="font-semibold text-base lg:text-lg text-slate-700 hover:text-slate-950 transition-colors whitespace-nowrap">New Arrival</button></li>
+      <li><a routerLink="/products" class="font-semibold text-base lg:text-lg text-slate-700 hover:text-slate-950 transition-colors">Products</a></li>
+      <li *ngIf="isUserAdmin" class="relative group font-semibold text-base lg:text-lg text-slate-700 hover:text-slate-950 cursor-pointer py-2">
+        <span class="inline-flex items-center gap-0.5">Admin<i class="bi bi-caret-down-fill text-xs"></i></span>
+        <div class="absolute bg-white border border-slate-100 w-52 p-2 top-full left-0 rounded-md hidden flex-col gap-1 shadow-lg group-hover:flex z-40">
+          <a routerLink="/ProductManager" class="px-2 py-1.5 rounded font-semibold text-sm text-slate-800 hover:bg-slate-50 hover:text-slate-950">Manage Products</a>
+          <a routerLink="/BrandManager" class="px-2 py-1.5 rounded font-semibold text-sm text-slate-800 hover:bg-slate-50 hover:text-slate-950">Manage Brands</a>
+          <a routerLink="/CategoryManager" class="px-2 py-1.5 rounded font-semibold text-sm text-slate-800 hover:bg-slate-50 hover:text-slate-950">Manage Categories</a>
+          <a routerLink="/orderslist" class="px-2 py-1.5 rounded font-semibold text-sm text-slate-800 hover:bg-slate-50 hover:text-slate-950">Manage Orders</a>
         </div>
+      </li>
     </ul>
-    
-    <div class="flex flex-row justify-center items-center gap-1 md:gap-6">
-        <ng-container *ngIf="showLoginLogout">
-        <button (click)="openSearchBar()"><i class="bi bi-search text-slate-700 font-extrabold text-base md:text-2xl"></i></button>
-        <a *ngIf="isLoggedIn" [routerLink]="'/userdashboard/wishlist'" [routerLinkActive]="'text-red-400'">
-            <i class="bi bi-heart-fill text-slate-700 font-extrabold text-base md:text-2xl"></i>
-          </a>
-        <a routerLink="checkout/cart"><i class="bi bi-cart2 text-slate-700 font-extrabold text-base md:text-2xl"></i><span class="text-slate-600 font-medium text-base md:text-xl" *ngIf="cartCount$">({{cartCount$ | async}})</span></a>
-        <a *ngIf="!isLoggedIn" class="bg-slate-800 rounded text-white px-2 py-1 md:px-4 md:py-2 font-semibold" routerLink="/login">Login</a>
-        <div *ngIf="isLoggedIn"  class="relative group text-slate-800 bg-transparent text-2xl font-semibold"><i class="bi bi-person-circle"></i>
-            <div id="child" class="absolute bg-white w-32 p-2 top-7 -right-2 gap-1 rounded hidden flex-col items-center shadow-md group-hover:flex group-hover:z-20 ">
-                <p class="text-base mt-2"><i class="bi bi-emoji-smile text-sm"></i> Hello {{userFirstName | titlecase}}</p>
-                <hr class="h-0.5 w-full bg-gray-700">
-                <a routerLink="userdashboard" class="font-semibold text-base md:text-lg text-slate-800 hover:text-slate-950 hover:underline">Profile</a>
-                <button *ngIf="isLoggedIn" (click)="toggleLogoutModal()" class="bg-slate-600 hover:bg-slate-800 rounded ease-in-out duration-150 text-white px-2 py-1 md:px-2 md:py-1 text-base font-semibold">Logout</button>
-            </div>
+
+    <div class="flex items-center gap-3 sm:gap-4 shrink-0">
+      <ng-container *ngIf="showLoginLogout">
+        <button type="button" (click)="openSearchBar()" aria-label="Search" class="p-1 text-slate-700 hover:text-slate-950">
+          <i class="bi bi-search text-lg sm:text-xl"></i>
+        </button>
+        <a *ngIf="isLoggedIn" routerLink="/userdashboard/wishlist" routerLinkActive="text-red-500" aria-label="Wishlist" class="p-1 text-slate-700 hover:text-slate-950">
+          <i class="bi bi-heart-fill text-lg sm:text-xl"></i>
+        </a>
+        <a routerLink="/checkout/cart" aria-label="Cart" class="inline-flex items-center gap-1 p-1 text-slate-700 hover:text-slate-950">
+          <i class="bi bi-cart2 text-xl sm:text-2xl leading-none"></i>
+          <span class="text-slate-600 font-semibold text-sm sm:text-base" *ngIf="cartCount$">({{cartCount$ | async}})</span>
+        </a>
+        <a *ngIf="!isLoggedIn" class="bg-slate-800 hover:bg-slate-900 rounded text-white px-3 py-1.5 text-sm sm:text-base font-semibold transition-colors" routerLink="/login">Login</a>
+        <div *ngIf="isLoggedIn" class="relative group py-2">
+          <button type="button" aria-label="Account menu" class="text-slate-800 text-2xl leading-none flex items-center">
+            <i class="bi bi-person-circle"></i>
+          </button>
+          <div class="absolute bg-white border border-slate-100 w-40 p-2 top-full right-0 gap-1.5 rounded-md hidden flex-col items-stretch shadow-lg group-hover:flex z-40">
+            <p class="text-sm text-slate-700 px-2 pt-1 truncate"><i class="bi bi-emoji-smile text-xs mr-1"></i>Hello {{userFirstName | titlecase}}</p>
+            <hr class="border-slate-200 my-0.5">
+            <a routerLink="/userdashboard" class="px-2 py-1 rounded font-semibold text-sm text-slate-800 hover:bg-slate-50 hover:text-slate-950">Profile</a>
+            <button type="button" (click)="toggleLogoutModal()" class="bg-slate-700 hover:bg-slate-900 rounded transition-colors text-white px-2 py-1.5 text-sm font-semibold">Logout</button>
+          </div>
         </div>
-        </ng-container>
+      </ng-container>
     </div>
-</nav>
+  </nav>
+
+  <!-- Mobile Navigation Drawer -->
+  <div *ngIf="isMobileMenuOpen" class="md:hidden border-t border-slate-200 bg-white px-4 py-3 shadow-md">
+    <div class="flex flex-col gap-1">
+      <button type="button" (click)="navigateToProduct('men')" class="text-left px-3 py-2 rounded font-semibold text-slate-700 hover:bg-slate-50">Men</button>
+      <button type="button" (click)="navigateToProduct('women')" class="text-left px-3 py-2 rounded font-semibold text-slate-700 hover:bg-slate-50">Women</button>
+      <button type="button" (click)="navigateToProduct('newarrival')" class="text-left px-3 py-2 rounded font-semibold text-slate-700 hover:bg-slate-50">New Arrival</button>
+      <a routerLink="/products" (click)="closeMobileMenu()" class="px-3 py-2 rounded font-semibold text-slate-700 hover:bg-slate-50">Products</a>
+      <ng-container *ngIf="isUserAdmin">
+        <hr class="my-1 border-slate-200">
+        <p class="px-3 pt-1 text-xs font-bold uppercase tracking-wider text-slate-400">Admin</p>
+        <a routerLink="/ProductManager" (click)="closeMobileMenu()" class="px-3 py-2 rounded font-semibold text-slate-800 hover:bg-slate-50">Manage Products</a>
+        <a routerLink="/BrandManager" (click)="closeMobileMenu()" class="px-3 py-2 rounded font-semibold text-slate-800 hover:bg-slate-50">Manage Brands</a>
+        <a routerLink="/CategoryManager" (click)="closeMobileMenu()" class="px-3 py-2 rounded font-semibold text-slate-800 hover:bg-slate-50">Manage Categories</a>
+        <a routerLink="/orderslist" (click)="closeMobileMenu()" class="px-3 py-2 rounded font-semibold text-slate-800 hover:bg-slate-50">Manage Orders</a>
+      </ng-container>
+    </div>
+  </div>
+</header>
 
 <!-- Search Modal -->
-
-<div (click)="openSearchBar()" class="fixed w-full h-full z-50 bg-transparent flex justify-center ease-in-out duration-200"
-    [ngClass]="{'-top-full':!isSearchBarVisible ,'top-0':isSearchBarVisible}">
-    <div (click)="$event.stopPropagation()" class="w-full h-14 bg-gradient-to-b from-blue-50 to-white p-4">
-    <input class="w-full h-12 text-xl font-medium text-slate-800 p-2 rounded-md outline-none ring-2 ring-slate-700" type="text" name="search" id="searchBar" placeholder="Search">
-</div>
+<div
+  (click)="openSearchBar()"
+  class="fixed inset-x-0 top-0 z-50 transition-transform duration-200 ease-in-out"
+  [ngClass]="{'translate-y-0 h-full bg-black bg-opacity-20': isSearchBarVisible, '-translate-y-full pointer-events-none': !isSearchBarVisible}"
+>
+  <div (click)="$event.stopPropagation()" class="w-full bg-gradient-to-b from-blue-50 to-white px-4 py-3 shadow-md">
+    <div class="max-w-3xl mx-auto flex items-center gap-2">
+      <input class="w-full h-11 text-base sm:text-lg font-medium text-slate-800 px-3 rounded-md outline-none ring-2 ring-slate-700 bg-white" type="text" name="search" id="searchBar" placeholder="Search products...">
+      <button type="button" (click)="openSearchBar()" aria-label="Close search" class="p-2 text-slate-700 hover:text-slate-950">
+        <i class="bi bi-x-lg text-xl"></i>
+      </button>
+    </div>
+  </div>
 </div>
 
 <!-- Logout Modal -->
-
-<div class="bg-black bg-opacity-20  overflow-y-auto
- overflow-x-hidden flex fixed top-0 right-0 left-0 -z-50 justify-center
-  items-center w-full md:inset-0 h-[calc(100%-1rem)] max-h-full"
-  [ngClass]="{'opacity-100':showLogoutModal ,'z-50':showLogoutModal ,'opacity-0':!showLogoutModal,'-z-50':!showLogoutModal}">
-    <div (click)="$event.stopPropagation()" class="z-50 w-1/4 flex ease-in-out duration-300 shadow-lg"
-    [ngClass]="{'opacity-0':!showLogoutModal ,'opacity-100':showLogoutModal}">
-        <div class="w-full h-5/6 flex flex-col gap-2 bg-slate-100 p-8 rounded-md shadow-2xl">
-            <h1 class="text-3xl mb-4 text-center text-slate-800 font-bold">
-                Are you sure you want to Logout?
-            </h1>
-            <div class="flex items-center p-4 md:p-5 border-t border-gray-200 rounded-b dark:border-gray-600">
-                <button (click)="logout()" (click)="toggleLogoutModal()" type="button" class="text-white bg-red-700 hover:bg-red-800 focus:ring-4 focus:outline-none
-                 focus:ring-red-300 dark:focus:ring-red-800 font-medium rounded-lg text-sm inline-flex items-center px-5 py-2.5 text-center">Yes, I'm sure</button>
-                <button (click)="toggleLogoutModal()" type="button"class="py-2.5 px-5 ms-3 text-sm font-medium text-gray-900 focus:outline-none bg-white rounded-lg
-                 border border-gray-200 hover:bg-gray-100 hover:text-blue-700 focus:z-10 focus:ring-4 focus:ring-gray-100 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700">No, cancel</button>
-            </div>
-        </div>
+<div
+  *ngIf="showLogoutModal"
+  (click)="toggleLogoutModal()"
+  class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-30 p-4"
+>
+  <div (click)="$event.stopPropagation()" class="w-full max-w-md bg-slate-100 p-6 sm:p-8 rounded-md shadow-2xl">
+    <h2 class="text-xl sm:text-2xl mb-5 text-center text-slate-800 font-bold">
+      Are you sure you want to logout?
+    </h2>
+    <div class="flex flex-wrap justify-center gap-3 pt-4 border-t border-gray-200">
+      <button (click)="logout(); toggleLogoutModal()" type="button" class="text-white bg-red-700 hover:bg-red-800 font-medium rounded-lg text-sm px-5 py-2.5">
+        Yes, I'm sure
+      </button>
+      <button (click)="toggleLogoutModal()" type="button" class="py-2.5 px-5 text-sm font-medium text-gray-900 bg-white rounded-lg border border-gray-200 hover:bg-gray-100">
+        No, cancel
+      </button>
     </div>
+  </div>
 </div>
-
-

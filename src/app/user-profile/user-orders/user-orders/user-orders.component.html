@@ -1,60 +1,66 @@
-<div class="relative md:h-screen md:w-screen pt-14 pb-6 px-2 md:px-14">
-  <div class="absolute hidden left-20 md:flex gap-2 top-20 font-medium text-lg text-slate-800">
-    <a routerLink="/Home"><i class="bi bi-house-fill"></i></a>
-    <p>
-      <</p> <a routerLink="../">user dashboard</a>
-        <p>
-          <</p> <a routerLink="/userdashboard/orders" routerLinkActive="active text-sky-700">my orders</a>
-  </div>
-  <p class="px-10 text-3xl text-center text-slate-800 font-bold mt-10">My Orders</p>
-  <div class="flex flex-col items-center gap-2 justify-center my-3">
-    <ng-container *ngFor="let order of userOrders">
-    <div class="w-3/4 flex flex-col gap-2 h-auto rounded-lg border border-gray-300">
-      <div class="flex justify-between border-b rounded-t-lg bg-gray-200 px-2 py-1">
-        <div class="flex w-1/2 justify-between items-center">
-        <div class="flex flex-col">
-          <p class="font-semibold">ORDER PLACED</p>
-          <p>3 March 2024</p>
-        </div>
-        <div class="flex flex-col">
-            <p class="font-semibold">Total</p>
-            <p>₹{{order.totalAmount}}</p>
-          </div>
-          <div class="flex flex-col">
-            <p class="font-semibold">Ship To</p>
-            <p>Sahil Thakur</p>
-          </div>
-          <div class="flex flex-col">
-            <p class="font-semibold">Status</p>
-            <p>{{order.status}}</p>
-          </div>
-        </div>
-        <div class="flex justify-center items-center">
-            <p><span class="font-semibold">PaymentId: </span> {{order.paymentId}}</p>
-          </div>
-      </div>
-      <div class="p-2 gap-2 flex flex-col">
-        <ng-container *ngFor="let orderItem of order.orderItems">
-      <div class="flex justify-between ">
-        <div class="w-28 h-40 md:h-36">
-            <img src="{{environmentVariable}}{{orderItem.imagePath}}" alt="productImage" class="ml-auto mr-auto rounded-sm">
-        </div>
-        <div class=" w-2/4 flex-col flex ">
-            <p class="font-medium text-slate-950">{{orderItem.brandName}}</p>
-            <p class=" font-medium text-slate-950">{{orderItem.productName}}</p>
-            <p class=" font-medium text-slate-950">₹{{orderItem.price}}</p>
-        </div>
-        <div >
-            <h1 class="font-bold text-slate-900">Quantity</h1>
-            <p class=" font-medium text-slate-900 text-center">{{orderItem.quantity}}</p>
-        </div>
-      </div>
-    </ng-container>
+<div class="min-h-screen pt-20 pb-12 bg-white">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <nav class="flex items-center gap-2 text-sm sm:text-base font-medium text-slate-800 mb-6" aria-label="Breadcrumb">
+      <a routerLink="/Home" class="hover:text-sky-700"><i class="bi bi-house-fill"></i></a>
+      <span>/</span>
+      <a routerLink="../" class="hover:text-sky-700">User Dashboard</a>
+      <span>/</span>
+      <span class="text-sky-700">My Orders</span>
+    </nav>
+
+    <h1 class="text-2xl sm:text-3xl text-center text-slate-800 font-bold mb-8">My Orders</h1>
+
+    <div *ngIf="!isLoading && userOrders.length === 0" class="py-16 text-center text-slate-600">
+      <p class="text-lg font-semibold">You haven't placed any orders yet.</p>
+      <a routerLink="/products" class="inline-block mt-4 px-5 py-2 bg-slate-800 hover:bg-slate-900 text-white rounded font-semibold">Browse Products</a>
     </div>
+
+    <div class="flex flex-col gap-5">
+      <div *ngFor="let order of userOrders" class="w-full flex flex-col rounded-lg border border-gray-300 overflow-hidden bg-white shadow-sm">
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:flex lg:items-center lg:justify-between gap-3 border-b border-gray-300 bg-gray-100 px-4 py-3 text-xs sm:text-sm">
+          <div>
+            <p class="font-semibold text-slate-600 uppercase">Order Placed</p>
+            <p class="text-slate-900 font-medium">{{order.orderDate | date:'d MMMM y'}}</p>
+          </div>
+          <div>
+            <p class="font-semibold text-slate-600 uppercase">Total</p>
+            <p class="text-slate-900 font-medium">₹{{order.totalAmount}}</p>
+          </div>
+          <div>
+            <p class="font-semibold text-slate-600 uppercase">Order #</p>
+            <p class="text-slate-900 font-medium">{{order.userOrderId}}</p>
+          </div>
+          <div>
+            <p class="font-semibold text-slate-600 uppercase">Status</p>
+            <p class="text-slate-900 font-medium">{{order.status}}</p>
+          </div>
+          <div class="col-span-2 sm:col-span-4 lg:col-span-1 lg:text-right break-all">
+            <span class="font-semibold text-slate-600 uppercase">Payment ID: </span>
+            <span class="text-slate-900 font-medium">{{order.paymentId}}</span>
+          </div>
+        </div>
+
+        <div class="p-4 flex flex-col gap-4 divide-y divide-slate-100">
+          <div *ngFor="let orderItem of order.orderItems" class="flex items-center gap-4 pt-3 first:pt-0">
+            <div class="w-20 sm:w-24 aspect-[3/4] shrink-0 bg-slate-50 rounded-sm overflow-hidden flex items-center justify-center">
+              <img [src]="orderItem.imagePath | imageUrl" [alt]="orderItem.productName" class="w-full h-full object-contain p-1">
+            </div>
+            <div class="flex-1 min-w-0">
+              <p class="font-semibold text-slate-900 text-sm sm:text-base">{{orderItem.brandName}}</p>
+              <p class="font-medium text-slate-700 text-sm truncate">{{orderItem.productName}}</p>
+              <p class="font-bold text-slate-900 text-sm mt-1">₹{{orderItem.price}}</p>
+            </div>
+            <div class="text-center shrink-0">
+              <p class="text-xs font-bold uppercase text-slate-500">Qty</p>
+              <p class="font-semibold text-slate-900 text-base">{{orderItem.quantity}}</p>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-</ng-container>
   </div>
-  <div *ngIf="isLoading" class="w-full opacity-100 h-full top-0 left-0 fixed z-50 bg-white flex justify-center items-center gap-2">
-    <div *ngIf="this.isLoading" class="border-4 h-10 w-10 mr-3 ml-3 animate-spin border-l-red-600 border-y-white border-r-black rounded-full">
 </div>
+
+<div *ngIf="isLoading" class="fixed inset-0 z-50 bg-white bg-opacity-90 flex justify-center items-center">
+  <div class="border-4 h-10 w-10 animate-spin border-l-red-600 border-y-white border-r-black rounded-full"></div>
 </div>

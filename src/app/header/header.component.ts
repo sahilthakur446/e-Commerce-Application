@@ -20,6 +20,7 @@ showLogoutModal:boolean = false;
 showLoginLogout:boolean = false;
 isUserAdmin:boolean =  false;
 isLogoutModalOpen = false;
+isMobileMenuOpen = false;
 cartCount$!:Observable<number>; 
 constructor(private authService:AuthService,private userService:UserService,
    private router:Router, private userCartService: UserCartService,
@@ -28,6 +29,7 @@ constructor(private authService:AuthService,private userService:UserService,
     filter(event => event instanceof NavigationEnd)
   ).subscribe((event:any) => {
     this.showLoginLogout = event.url !== '/login';
+    this.isMobileMenuOpen = false;
   });
  this.userService.getUserRole().subscribe({
   next:(response)=> {
@@ -43,12 +45,13 @@ constructor(private authService:AuthService,private userService:UserService,
   });
   this.userService.getUserName().subscribe((userName) =>
   {
-    this.userFirstName = userName.split(' ')[0]
+    this.userFirstName = (userName || '').split(' ')[0]
   })
   this.authService.isLoggedIn()
 }
 
 navigateToProduct(segment:string){
+  this.isMobileMenuOpen = false;
   if (segment === 'newarrival') {
     this.router.navigate(['products', segment])
   }
@@ -60,7 +63,13 @@ navigateToProduct(segment:string){
   }
 }
 
+toggleMobileMenu() {
+  this.isMobileMenuOpen = !this.isMobileMenuOpen;
+}
 
+closeMobileMenu() {
+  this.isMobileMenuOpen = false;
+}
 
 toggleUserModal() {
   this.isLogoutModalOpen = !this.isLogoutModalOpen;
@@ -70,6 +79,7 @@ logout(){
   this.authService.removeJwtToken()
   this.storageService.clear();
   this.isUserAdmin = false;
+  this.isMobileMenuOpen = false;
   this.userCartService.getUserCartCount()
   this.router.navigate(['login'])
   this.userService.getIsLoggedIn().subscribe({

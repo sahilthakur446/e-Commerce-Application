@@ -98,7 +98,9 @@ export class ProductManagementComponent implements OnInit {
           this.showResponseModal(false,'No product found')
         }
       },
-      error: (error) => this.isLoading = true
+      error: () => {
+        this.isLoading = false;
+      }
     });
   }
 

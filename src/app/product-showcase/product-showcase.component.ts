@@ -40,6 +40,7 @@ export class ProductShowcaseComponent implements OnInit {
   isSuccess = false;
   responseMessage = '';
   isfilterApplied: boolean = false;
+  showMobileFilters: boolean = false;
   environment = `${environment.apiUrl}`
   routeParamSubscription!: Subscription;
 
@@ -50,32 +51,57 @@ export class ProductShowcaseComponent implements OnInit {
     private route: ActivatedRoute) {
   }
   ngOnInit(): void {
+    this.getUserId();
+    this.getCategoryList();
+    this.getBrandList();
+
     this.routeParamSubscription = this.route.paramMap.subscribe(params => {
-      let segment = params.get('segment')
-      this.reset()
+      const segment = params.get('segment');
+      const category = params.get('category');
+      this.clearFilterFields();
+
+      if (category) {
+        this.categoryName = category;
+        this.syncSelectedCategoryFromName();
+        this.applyFilters();
+        return;
+      }
+
       switch (segment) {
         case 'newarrival':
-          this.newArrival = true
+          this.newArrival = true;
           this.applyFilters();
           break;
         case 'men':
-          this.gender = 'Male'
+          this.gender = 'Male';
           this.applyFilters();
           break;
         case 'women':
-          this.gender = 'Female'
+          this.gender = 'Female';
           this.applyFilters();
           break;
         default:
+          this.getProducts();
           break;
       }
-    })
+    });
+  }
 
-    this.getUserId()
-    this.getCategoryList()
-    this.getBrandList()
-    this.getProducts()
+  private clearFilterFields() {
+    this.currentPage = 1;
+    this.currentPageForFilter = 1;
+    this.isfilterApplied = false;
+    this.minPrice = undefined;
+    this.maxPrice = undefined;
+    this.categoryName = undefined;
+    this.categoryId = '';
+    this.brandId = '';
+    this.gender = '';
+    this.newArrival = undefined;
+  }
 
+  toggleMobileFilters() {
+    this.showMobileFilters = !this.showMobileFilters;
   }
 
   ngOnDestroy() {
@@ -112,13 +138,10 @@ export class ProductShowcaseComponent implements OnInit {
       this.currentPage++
       this.getProducts()
     }
-    console.log(this.currentPage);
-    console.log(this.currentPageForFilter);
   }
 
   previousPage() {
     if (this.isfilterApplied) {
-      
       this.currentPageForFilter--
       this.applyFilters()
     }
@@ -128,33 +151,46 @@ export class ProductShowcaseComponent implements OnInit {
     }
   }
 
-
   getCategoryList() {
     this.productMngmntservice.getCategoryList().subscribe({
-      next: (response: categoryList[]) => this.categoryList = response,
-      error: (error) => (console.log(error)
-      )
+      next: (response: categoryList[]) => {
+        this.categoryList = response;
+        this.syncSelectedCategoryFromName();
+      },
+      error: (error) => console.log(error)
     })
+  }
+
+  private syncSelectedCategoryFromName() {
+    if (!this.categoryName || this.categoryList.length === 0) {
+      return;
+    }
+    const matched = this.categoryList.find(
+      c => c.categoryName.toLowerCase() === this.categoryName!.toLowerCase()
+    );
+    if (matched) {
+      this.categoryId = matched.categoryId;
+    }
   }
 
   getBrandList() {
     this.productMngmntservice.getBrandsList().subscribe({
       next: (response: BrandList[]) => this.brandList = response,
-      error: (error) => (console.log(error)
-      )
+      error: (error) => console.log(error)
     })
   }
 
   applyFilters() {
-    this.isLoading = true
+    this.isLoading = true;
     this.isfilterApplied = true;
-    this.productShowcaseService.minPrice = this.minPrice
-    this.productShowcaseService.maxPrice = this.maxPrice
-    this.productShowcaseService.categoryName = this.categoryName
-    this.productShowcaseService.categoryId = Number(this.categoryId)
-    this.productShowcaseService.brandId = Number(this.brandId)
-    this.productShowcaseService.targetGender = this.gender
-    this.productShowcaseService.newArrival = this.newArrival
+    this.showMobileFilters = false;
+    this.productShowcaseService.minPrice = this.minPrice;
+    this.productShowcaseService.maxPrice = this.maxPrice;
+    this.productShowcaseService.categoryName = this.categoryId ? undefined : this.categoryName;
+    this.productShowcaseService.categoryId = Number(this.categoryId) || undefined;
+    this.productShowcaseService.brandId = Number(this.brandId) || undefined;
+    this.productShowcaseService.targetGender = this.gender || undefined;
+    this.productShowcaseService.newArrival = this.newArrival;
     this.productShowcaseService.GetFilteredProductsWithPagination(this.currentPageForFilter).subscribe({
       next: (response: ProductsForPagination) => {
         this.productList = response.productList
@@ -164,20 +200,17 @@ export class ProductShowcaseComponent implements OnInit {
         }
         this.isLoading = false;
       },
-      error: (error) => console.log(error)
+      error: (error) => {
+        this.isLoading = false;
+        console.log(error);
+      }
     })
   }
 
   reset() {
-    this.currentPage = 1;
-    this.currentPageForFilter = 1;
-    this.isfilterApplied = false;
-    this.minPrice = undefined;
-    this.maxPrice = undefined;
-    this.categoryId = '';
-    this.brandId = '';
-    this.gender = '';
-    this.getProducts()
+    this.clearFilterFields();
+    this.showMobileFilters = false;
+    this.getProducts();
   }
 
   addToWishlist(productId: number) {

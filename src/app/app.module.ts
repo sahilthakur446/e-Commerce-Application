@@ -29,6 +29,8 @@ import { UserCartComponent } from './user-profile/user-cart/user-cart.component'
 import { ResponseModalComponent } from './response-modal/response-modal.component';
 import { UserOrdersComponent } from './user-profile/user-orders/user-orders/user-orders.component';
 import { OrdersManagementComponent } from './admin-components/orders-management/orders-management.component';
+import { DemoModeInterceptor } from './demo/demo-mode.interceptor';
+import { ImageUrlPipe } from './pipes/image-url.pipe';
 
 @NgModule({
   declarations: [
@@ -53,7 +55,8 @@ import { OrdersManagementComponent } from './admin-components/orders-management/
     UserCartComponent,
     ResponseModalComponent,
     UserOrdersComponent,
-    OrdersManagementComponent
+    OrdersManagementComponent,
+    ImageUrlPipe
   ],
   imports: [
     BrowserModule,
@@ -63,10 +66,18 @@ import { OrdersManagementComponent } from './admin-components/orders-management/
     HttpClientModule,
     ReactiveFormsModule
   ],
-  providers: [{
-    provide: HTTP_INTERCEPTORS,
-    useClass: TokenInterceptor,
-    multi:true}],
+  providers: [
+    {
+      provide: HTTP_INTERCEPTORS,
+      useClass: DemoModeInterceptor,
+      multi: true
+    },
+    {
+      provide: HTTP_INTERCEPTORS,
+      useClass: TokenInterceptor,
+      multi: true
+    }
+  ],
   bootstrap: [AppComponent]
 })
 export class AppModule { }
